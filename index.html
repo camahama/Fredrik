@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fredrik Batteritest</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" data-i18n-attr="aria-label:sidebar.aria">
+        <div class="brand">
+          <div class="brand-mark" data-i18n="app.shortTitle">FB</div>
+          <div>
+            <p class="eyebrow" data-i18n="app.category">Lastbilsbatterier</p>
+            <h1 data-i18n="app.title">Fredrik Batteritest</h1>
+          </div>
+        </div>
+
+        <label class="language-switcher">
+          <span data-i18n="language.label">Språk</span>
+          <select id="languageSelect">
+            <option value="sv" data-i18n="language.sv">Svenska</option>
+            <option value="en" data-i18n="language.en">English</option>
+          </select>
+        </label>
+
+        <section class="method-card">
+          <p class="eyebrow" data-i18n="sidebar.methodEyebrow">Metodik</p>
+          <ol id="methodSteps"></ol>
+        </section>
+
+        <section class="safety-card">
+          <p class="eyebrow" data-i18n="sidebar.safetyEyebrow">Säkerhet</p>
+          <p data-i18n="sidebar.safetyText"></p>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" data-i18n="topbar.eyebrow">Testprotokoll</p>
+            <h2 data-i18n="topbar.heading">Bedöm hälsa på använda batterier</h2>
+          </div>
+          <button
+            class="secondary-action"
+            id="resetButton"
+            type="button"
+            data-i18n="topbar.reset"
+          >
+            Rensa formuläret
+          </button>
+        </header>
+
+        <section class="metrics" data-i18n-attr="aria-label:metrics.aria">
+          <article class="metric">
+            <span data-i18n="metrics.healthScore">Hälsopoäng</span>
+            <strong id="healthScore">--</strong>
+          </article>
+          <article class="metric">
+            <span data-i18n="metrics.ccaRemaining">CCA kvar</span>
+            <strong id="ccaRatio">--</strong>
+          </article>
+          <article class="metric">
+            <span data-i18n="metrics.decision">Bedömning</span>
+            <strong id="decisionText" data-i18n="metrics.untested">Ej testad</strong>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <form class="test-form" id="batteryForm">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow" data-i18n="sections.batteryEyebrow">Batteri</p>
+                  <h3 data-i18n="sections.batteryHeading">Grunddata</h3>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <label>
+                  <span data-i18n="fields.batteryId">ID / registrering</span>
+                  <input
+                    id="batteryId"
+                    type="text"
+                    data-i18n-attr="placeholder:fields.batteryIdPlaceholder"
+                  />
+                </label>
+                <label>
+                  <span data-i18n="fields.systemVoltage">System</span>
+                  <select id="systemVoltage">
+                    <option value="12" data-i18n="fields.system12">12 V batteri</option>
+                    <option value="24" data-i18n="fields.system24">
+                      24 V system, test per 12 V batteri
+                    </option>
+                  </select>
+                </label>
+                <label>
+                  <span data-i18n="fields.batteryType">Batterityp</span>
+                  <select id="batteryType">
+                    <option value="flooded" data-i18n="fields.flooded">
+                      Vattnat bly/syra
+                    </option>
+                    <option value="agm" data-i18n="fields.agm">AGM</option>
+                    <option value="efb" data-i18n="fields.efb">EFB</option>
+                    <option value="gel" data-i18n="fields.gel">Gel</option>
+                  </select>
+                </label>
+                <label>
+                  <span data-i18n="fields.ageYears">Ålder, år</span>
+                  <input id="ageYears" type="number" min="0" max="15" step="0.5" />
+                </label>
+                <label>
+                  <span data-i18n="fields.ratedCca">Märkt CCA, A</span>
+                  <input id="ratedCca" type="number" min="100" max="2000" step="10" />
+                </label>
+                <label>
+                  <span data-i18n="fields.temperature">Temperatur, °C</span>
+                  <input id="temperature" type="number" min="-30" max="50" step="1" />
+                </label>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow" data-i18n="sections.measurementsEyebrow">
+                    Mätningar
+                  </p>
+                  <h3 data-i18n="sections.measurementsHeading">Testvärden</h3>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <label>
+                  <span data-i18n="fields.restVoltage">Vilospänning, V</span>
+                  <input id="restVoltage" type="number" min="10" max="13.2" step="0.01" />
+                </label>
+                <label>
+                  <span data-i18n="fields.measuredCca">Uppmätt CCA, A</span>
+                  <input id="measuredCca" type="number" min="0" max="2000" step="10" />
+                </label>
+                <label>
+                  <span data-i18n="fields.loadCurrent">Belastningsström, A</span>
+                  <input id="loadCurrent" type="number" min="0" max="1000" step="5" />
+                </label>
+                <label>
+                  <span data-i18n="fields.loadVoltage">Spänning under last, V</span>
+                  <input id="loadVoltage" type="number" min="6" max="13" step="0.01" />
+                </label>
+                <label>
+                  <span data-i18n="fields.loadSeconds">Lasttid, sekunder</span>
+                  <input id="loadSeconds" type="number" min="1" max="60" step="1" />
+                </label>
+                <label>
+                  <span data-i18n="fields.recoveryVoltage">Återhämtningsspänning, V</span>
+                  <input
+                    id="recoveryVoltage"
+                    type="number"
+                    min="10"
+                    max="13.2"
+                    step="0.01"
+                  />
+                </label>
+              </div>
+
+              <div class="check-grid">
+                <label class="check-row">
+                  <input id="visualDamage" type="checkbox" />
+                  <span data-i18n="fields.visualDamage">
+                    Synlig skada, läckage, svullnad eller kraftig korrosion
+                  </span>
+                </label>
+                <label class="check-row">
+                  <input id="needsCharge" type="checkbox" />
+                  <span data-i18n="fields.needsCharge">
+                    Batteriet var inte fulladdat före test
+                  </span>
+                </label>
+              </div>
+            </section>
+
+            <div class="form-actions">
+              <button class="primary-action" type="submit" data-i18n="actions.calculate">
+                Beräkna batterihälsa
+              </button>
+              <button
+                class="secondary-action"
+                id="saveButton"
+                type="button"
+                data-i18n="actions.save"
+              >
+                Spara test
+              </button>
+            </div>
+          </form>
+
+          <aside class="result-panel" aria-live="polite">
+            <section class="score-card" id="scoreCard">
+              <p class="eyebrow" data-i18n="sections.resultEyebrow">Resultat</p>
+              <h3 id="resultHeading" data-i18n="sections.resultHeading">
+                Fyll i mätvärden
+              </h3>
+              <div class="score-ring" id="scoreRing">
+                <span id="scoreValue">--</span>
+              </div>
+              <p id="resultSummary" data-i18n="sections.resultSummary"></p>
+            </section>
+
+            <section class="panel compact">
+              <p class="eyebrow" data-i18n="sections.breakdownEyebrow">Delresultat</p>
+              <dl class="breakdown" id="breakdownList"></dl>
+            </section>
+
+            <section class="panel compact">
+              <p class="eyebrow" data-i18n="sections.recommendationEyebrow">
+                Rekommendation
+              </p>
+              <ul class="recommendations" id="recommendations"></ul>
+            </section>
+          </aside>
+        </section>
+
+        <section class="panel history-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow" data-i18n="sections.historyEyebrow">Historik</p>
+              <h3 data-i18n="sections.historyHeading">Sparade tester</h3>
+            </div>
+            <button
+              class="secondary-action"
+              id="clearHistoryButton"
+              type="button"
+              data-i18n="actions.clearHistory"
+            >
+              Rensa historik
+            </button>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="src/ui.js"></script>
+  </body>
+</html>
